@@ -9,7 +9,7 @@ repos:
     rev: v1.0
     hooks:
       - id: fmt
-        entry: cargo +nightly-2026-12-10 fmt
+        entry: cargo +nightly fmt
         pass_filenames: false
       - id: cargo-check
         args: ["--features", "server"]
