@@ -1436,8 +1436,7 @@ dependencies = [
 [[package]]
 name = "dioxus-sdk"
 version = "0.7.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "79a653986dc3151f00a2be4cf04f83ec6c2af24b600ab926d5fcbcd159c6dadf"
+source = "git+https://github.com/DioxusLabs/sdk/?rev=refs%2Fheads%2Fv0.7#551cd800827dbc330876511737226cc894f7aae7"
 dependencies = [
  "dioxus-sdk-storage",
 ]
@@ -1445,15 +1444,17 @@ dependencies = [
 [[package]]
 name = "dioxus-sdk-storage"
 version = "0.7.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6b16fc5898a5930ae2d787f2db9dedae69581133ba08cfb2cf602b5d35b3af8b"
+source = "git+https://github.com/DioxusLabs/sdk/?rev=refs%2Fheads%2Fv0.7#551cd800827dbc330876511737226cc894f7aae7"
 dependencies = [
  "cfg-if",
  "ciborium",
  "dioxus",
+ "dioxus-config-macro",
  "dioxus-signals",
  "directories",
  "futures-util",
+ "jni 0.21.1",
+ "ndk-context",
  "once_cell",
  "rustc-hash 1.1.0",
  "serde",

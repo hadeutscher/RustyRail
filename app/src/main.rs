@@ -592,29 +592,9 @@ async fn main() {
 
 #[cfg(not(feature = "server"))]
 fn main() {
-    #[cfg(target_os = "android")]
-    {
-        // SDK 0.7.0 does not discover Android's private files directory.
-        let (send, receive) = std::sync::mpsc::channel();
-        dioxus::mobile::wry::prelude::dispatch(move |env, activity, _webview| {
-            let files_dir = env
-                .call_method(activity, "getFilesDir", "()Ljava/io/File;", &[])
-                .unwrap()
-                .l()
-                .unwrap();
-            let path = env
-                .call_method(files_dir, "getAbsolutePath", "()Ljava/lang/String;", &[])
-                .unwrap()
-                .l()
-                .unwrap()
-                .into();
-            let path: String = env.get_string(&path).unwrap().into();
-            send.send(std::path::PathBuf::from(path)).unwrap();
-        });
-        let files_dir = receive.recv().unwrap();
-        dioxus_sdk::storage::set_directory(files_dir.join(env!("CARGO_PKG_NAME")));
-    }
-    #[cfg(not(target_os = "android"))]
+    // On native targets (desktop / Android / iOS) this sets the directory used
+    // by LocalStorage to <OS data dir>/harail-app.  On WASM the macro is a
+    // no-op because the browser's localStorage is used instead.
     dioxus_sdk::storage::set_dir!();
 
     dioxus::fullstack::set_server_url(cfg_select! {
