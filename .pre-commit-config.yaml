@@ -9,7 +9,7 @@ repos:
     rev: v1.0
     hooks:
       - id: fmt
-        entry: cargo +nightly-2026-11-12 fmt
+        entry: cargo +nightly-2026-12-10 fmt
         pass_filenames: false
       - id: cargo-check
         args: ["--features", "server"]
@@ -18,13 +18,13 @@ repos:
         args: ["--workspace", "--all-targets", "--features", "server", "--locked", "--", "-D", "warnings"]
         pass_filenames: false
   - repo: https://github.com/DevinR528/cargo-sort
-    rev: v2.1.4
+    rev: v2.1.5
     hooks:
       - id: cargo-sort
         args: ["--workspace"]
         pass_filenames: false
   - repo: https://github.com/EmbarkStudios/cargo-deny
-    rev: 0.20.2
+    rev: 0.22.3
     hooks:
       - id: cargo-deny
         args: ["check", "all"]
